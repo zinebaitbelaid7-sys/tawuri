@@ -1,0 +1,1654 @@
+"""
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ⵜⴰⵡⵓⵔⵉ — TAWURI | Artisanat Marocain Authentique</title>
+    <style>
+        :root {
+            --cream: #f5f0e8;
+            --dark: #0d1f17;
+            --forest: #1a3a2a;
+            --forest-m: #245038;
+            --forest-l: #2f6847;
+            --sage: #4a8c5c;
+            --mint: #7ab893;
+            --gold: #c9a84c;
+            --gold-l: #e8c96a;
+            --text: #f0ebe0;
+            --muted: #a8c4b0;
+            --red: #f87171;
+            --border: #2f6847;
+            --white: #ffffff;
+            --radius: 8px;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        body {
+            font-family: 'Helvetica', 'Segoe UI', Arial, sans-serif;
+            background: var(--cream);
+            color: #1a1a1a;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-title {
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+        /* ── Motifs berbères CSS ── */
+        .berber-border {
+            position: relative;
+            border: 2px solid var(--gold);
+            border-radius: var(--radius);
+            padding: 20px;
+            background: var(--cream);
+        }
+        .berber-border::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            border: 1px dashed var(--sage);
+            border-radius: 14px;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        .zellige-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            transform: rotate(45deg);
+            margin: 0 4px;
+            border-radius: 2px;
+        }
+        .geometric-line {
+            height: 2px;
+            background: repeating-linear-gradient(90deg, var(--gold) 0px, var(--gold) 8px, transparent 8px, transparent 16px);
+            margin: 16px 0;
+            opacity: 0.6;
+        }
+        /* ── Navigation ── */
+        nav {
+            background: var(--forest);
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-height: 62px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+        }
+        nav .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+        nav .logo .tifinagh {
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: bold;
+        }
+        nav .logo .brand {
+            font-family: 'Georgia', serif;
+            color: var(--cream);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+        nav .nav-links {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        nav .nav-links button {
+            background: transparent;
+            color: var(--muted);
+            border: none;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        nav .nav-links button:hover,
+        nav .nav-links button.active {
+            background: var(--forest-m);
+            color: var(--gold);
+        }
+        nav .auth-area {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        nav .auth-area .user-badge {
+            color: var(--cream);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        nav .auth-area button {
+            background: var(--forest-l);
+            color: var(--cream);
+            border: none;
+            padding: 8px 14px;
+            cursor: pointer;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        nav .auth-area button:hover {
+            background: var(--sage);
+        }
+        /* ── Main content ── */
+        main {
+            flex: 1;
+            padding: 0;
+            transition: opacity 0.25s ease;
+        }
+        .page {
+            display: none;
+            animation: fadeSlideIn 0.35s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* ── Cards ── */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin: 12px 0;
+            border: 1px solid #e0d8cc;
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+            transform: translateY(-2px);
+        }
+        .card-dark {
+            background: var(--forest);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 12px 0;
+        }
+        .card-gold {
+            background: linear-gradient(135deg, #fdf8ed 0%, #faf3e0 100%);
+            border: 2px solid var(--gold-l);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 12px 0;
+        }
+        /* ── Buttons ── */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 24px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            letter-spacing: 0.3px;
+        }
+        .btn:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .btn-primary {
+            background: var(--forest-l);
+            color: var(--cream);
+        }
+        .btn-primary:hover {
+            background: var(--sage);
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: var(--dark);
+        }
+        .btn-gold:hover {
+            background: var(--gold-l);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--forest-l);
+            color: var(--forest);
+        }
+        .btn-outline:hover {
+            background: var(--forest-l);
+            color: var(--cream);
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+        }
+        .btn-danger {
+            background: #5c1a1a;
+            color: var(--red);
+        }
+        /* ── Grid ── */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        /* ── Forms ── */
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #d5cbb8;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--white);
+            transition: var(--transition);
+            color: #1a1a1a;
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.2);
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--forest);
+            font-size: 0.85rem;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        /* ── Toast ── */
+        #toast-container {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .toast {
+            background: var(--forest-m);
+            color: var(--cream);
+            padding: 14px 22px;
+            border-radius: 28px;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow);
+            animation: toastIn 0.4s ease, toastOut 0.4s ease 2.8s forwards;
+            pointer-events: auto;
+            max-width: 380px;
+            word-wrap: break-word;
+        }
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(80px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes toastOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+        /* ── Artisan card ── */
+        .artisan-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #e8e0d4;
+            display: flex;
+            flex-direction: column;
+        }
+        .artisan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+        }
+        .artisan-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .artisan-card .artisan-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .artisan-card .artisan-body h3 {
+            font-family: 'Georgia', serif;
+            color: var(--forest);
+            margin-bottom: 4px;
+        }
+        .artisan-card .artisan-body .spec {
+            color: var(--sage);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .artisan-card .artisan-body .quote {
+            font-style: italic;
+            color: #555;
+            font-size: 0.9rem;
+            margin: 8px 0;
+            border-left: 3px solid var(--gold);
+            padding-left: 10px;
+        }
+        .artisan-card .artisan-body .story {
+            font-size: 0.8rem;
+            color: #777;
+            margin: 6px 0;
+        }
+        /* ── Messages ── */
+        .chat-bubble {
+            max-width: 70%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            margin: 6px 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+        .chat-bubble.sent {
+            background: var(--forest-l);
+            color: var(--cream);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-bubble.received {
+            background: #e8e0d4;
+            color: #1a1a1a;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 12px 10px;
+            }
+            nav .nav-links {
+                gap: 2px;
+            }
+            nav .nav-links button {
+                padding: 8px 10px;
+                font-size: 0.75rem;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ── Accessibility skip link ── */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 10px;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 8px 16px;
+            z-index: 10000;
+            border-radius: 0 0 8px 8px;
+            font-weight: bold;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+        /* ── Scroll animation ── */
+        .fade-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link" aria-label="Aller au contenu principal">Aller au contenu</a>
+
+    <!-- ═══════════ NAVIGATION ═══════════ -->
+    <nav aria-label="Navigation principale">
+        <div class="logo" onclick="navigate('accueil')" role="button" tabindex="0" aria-label="Accueil TAWURI" title="Retour à l'accueil">
+            <span class="tifinagh">ⵜⴰⵡⵓⵔⵉ</span>
+            <span class="brand">TAWURI</span>
+        </div>
+        <div class="nav-links" role="navigation" aria-label="Menu principal">
+            <button onclick="navigate('accueil')" data-page="accueil" aria-label="Page d'accueil">🏠 Accueil</button>
+            <button onclick="navigate('explore')" data-page="explore" aria-label="Explorer les artisans">🔭 Explorer</button>
+            <button onclick="navigate('doc')" data-page="doc" aria-label="Documentation des artisanats">📚 Documentation</button>
+            <button onclick="navigate('profil')" data-page="profil" aria-label="Profil utilisateur">👤 Profil</button>
+            <button onclick="navigate('msg')" data-page="msg" aria-label="Messagerie">💬 Messages</button>
+            <button onclick="navigate('dashboard')" data-page="dashboard" aria-label="Tableau de bord">📊 Dashboard</button>
+            <button onclick="navigate('guide')" data-page="guide" aria-label="Guide d'utilisation">📘 Guide</button>
+        </div>
+        <div class="auth-area" id="auth-area">
+            <button onclick="navigate('profil')" aria-label="Se connecter">🔒 Connexion</button>
+        </div>
+    </nav>
+
+    <!-- ═══════════ MAIN CONTENT ═══════════ -->
+    <main id="main-content" aria-live="polite">
+        <!-- Toutes les pages sont des div avec class="page" -->
+    </main>
+
+    <!-- Toasts -->
+    <div id="toast-container" aria-live="assertive" aria-relevant="additions"></div>
+
+    <script>
+        (function() {
+            // ═══════════════════════════════════════
+            //  DATA & STATE
+            // ═══════════════════════════════════════
+            const ARTISANATS = ['poterie', 'tissage', 'bijoux', 'bois', 'maroquinerie', 'zellige'];
+            const ARTISANAT_LABELS = {
+                poterie: '🏺 Poterie',
+                tissage: '🪡 Tissage / Tapis',
+                bijoux: '🪙 Bijouterie',
+                bois: '🪵 Bois sculpté',
+                maroquinerie: '🎨 Maroquinerie',
+                zellige: '🪔 Zellige'
+            };
+            const SPECIALITES = ['🏺 Poterie', '🪡 Tissage / Tapis', '🪙 Bijouterie', '🪵 Bois sculpté', '🎨 Maroquinerie',
+                '🪔 Zellige'
+            ];
+            const VILLES = ['Marrakech', 'Fès', 'Rabat', 'Agadir', 'Ouarzazate', 'Tiznit', 'Essaouira', 'Casablanca',
+                'Tétouan', 'Safi'
+            ];
+
+            // Photos Unsplash d'artisanat marocain (réelles, directes)
+            const UNSPLASH_POTERIE = 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&q=80';
+            const UNSPLASH_TISSAGE = 'https://images.unsplash.com/photo-1580934613463-2d5b4e2e2e2e?w=600&q=80';
+            const UNSPLASH_BIJOUX = 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80';
+            const UNSPLASH_BOIS = 'https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=600&q=80';
+            const UNSPLASH_MAROQ = 'https://images.unsplash.com/photo-1590736969955-71cc94cf94d8?w=600&q=80';
+            const UNSPLASH_ZELLIGE = 'https://images.unsplash.com/photo-1590073242678-70ee3fc28e8e?w=600&q=80';
+            const UNSPLASH_MEDINA = 'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80';
+            const UNSPLASH_ATELIER = 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80';
+
+            const SEED_ARTISANS = [{
+                id: 'a1',
+                nom: 'Fatima Ouhaddou',
+                email: 'fatima@tawuri.ma',
+                tel: '+212 6 24 45 67 89',
+                ville: 'Marrakech',
+                role: 'artisan',
+                spec: '🏺 Poterie',
+                prix: 150,
+                avatar: '🏺',
+                photo: UNSPLASH_POTERIE,
+                atelier: UNSPLASH_ATELIER,
+                citationFr: '« Chaque bol que je tourne porte en lui la mémoire de ma grand-mère. »',
+                citationAr: '« كل قصعة كنصنعها كتحمل معاها ذاكرة جدتي. »',
+                histoire: 'Fatima a appris la poterie à l\'âge de 7 ans dans le quartier des potiers de Marrakech. Elle perpétue les motifs tifinagh que sa famille trace depuis cinq générations.',
+                bio: 'Maîtresse potière depuis 20 ans, spécialisée en céramiques à motifs tifinagh. Son atelier sent la terre humide et le bois d\'olivier brûlé.'
+            }, {
+                id: 'a2',
+                nom: 'Hassan Ait Ben',
+                email: 'hassan@tawuri.ma',
+                tel: '+212 6 37 12 34 56',
+                ville: 'Fès',
+                role: 'artisan',
+                spec: '🪡 Tissage / Tapis',
+                prix: 200,
+                avatar: '🪡',
+                photo: UNSPLASH_TISSAGE,
+                atelier: UNSPLASH_MEDINA,
+                citationFr: '« Dans chaque nœud, je cache une prière pour celle qui marchera sur ce tapis. »',
+                citationAr: '« فكل عقدة كنخبي دعوة للي غادي يمشي على هاد الزربية. »',
+                histoire: 'Hassan a grandi au milieu des métiers à tisser de la médina de Fès. Son père lui a transmis le secret des teintures naturelles à base de grenade et d\'indigo.',
+                bio: 'Maître tisserand de Fès depuis 15 ans. Ses tapis racontent des histoires millénaires à travers des symboles que seuls les initiés savent lire.'
+            }, {
+                id: 'a3',
+                nom: 'Malika Berrada',
+                email: 'malika@tawuri.ma',
+                tel: '+212 6 48 98 76 54',
+                ville: 'Tiznit',
+                role: 'artisan',
+                spec: '🪙 Bijouterie',
+                prix: 300,
+                avatar: '🪙',
+                photo: UNSPLASH_BIJOUX,
+                atelier: UNSPLASH_ATELIER,
+                citationFr: '« L\'argent que je cisèle protège celles qui le portent, comme protégeait ma mère. »',
+                citationAr: '« الفضة اللي كننقشها كتحمي اللي كيلبسوها، بحال ما كانت تحميني أمي. »',
+                histoire: 'Malika est l\'une des premières femmes orfèvres de Tiznit. Elle a brisé les codes dans un métier longtemps réservé aux hommes, et son travail est aujourd\'hui collectionné jusqu\'à New York.',
+                bio: 'Orfèvre à Tiznit, spécialisée en bijoux argent et corail avec gravures tifinagh. Chaque fibule demande jusqu\'à 40 heures de travail.'
+            }, {
+                id: 'a4',
+                nom: 'Youssef Marrakchi',
+                email: 'youssef@tawuri.ma',
+                tel: '+212 6 51 33 22 11',
+                ville: 'Essaouira',
+                role: 'artisan',
+                spec: '🪵 Bois sculpté',
+                prix: 180,
+                avatar: '🪵',
+                photo: UNSPLASH_BOIS,
+                atelier: UNSPLASH_MEDINA,
+                citationFr: '« Le thuya me parle avant que je ne le touche. Chaque veine est un chemin. »',
+                citationAr: '« العرعار كيهضر معايا قبل ما نمسو. كل عرق طريق. »',
+                histoire: 'Youssef travaille le thuya d\'Essaouira depuis l\'âge de 12 ans. Son atelier domine l\'océan Atlantique, et il dit que le bruit des vagues guide ses ciseaux.',
+                bio: 'Sculpteur d\'Essaouira spécialisé en thuya et cèdre. L\'odeur de son atelier est un mélange de miel, de résine et de sel marin.'
+            }, {
+                id: 'a5',
+                nom: 'Omar Benali',
+                email: 'omar@tawuri.ma',
+                tel: '+212 6 62 11 22 33',
+                ville: 'Marrakech',
+                role: 'artisan',
+                spec: '🎨 Maroquinerie',
+                prix: 120,
+                avatar: '🎨',
+                photo: UNSPLASH_MAROQ,
+                atelier: UNSPLASH_ATELIER,
+                citationFr: '« Le cuir de Fès a une odeur que tu n\'oublies jamais — c\'est l\'odeur de mon enfance. »',
+                citationAr: '« جلد فاس عندو ريحة ما كاتنساش — هي ريحة صغري. »',
+                histoire: 'Omar est né dans une famille de tanneurs de la médina de Fès. Il a choisi Marrakech pour ouvrir son propre atelier, où il modernise les techniques ancestrales.',
+                bio: 'Maroquinier des souks de Marrakech. Cuir tanné végétal, sacs et babouches aux couleurs safran et indigo.'
+            }, {
+                id: 'a6',
+                nom: 'Aicha Tafoukt',
+                email: 'aicha@tawuri.ma',
+                tel: '+212 6 73 44 55 66',
+                ville: 'Fès',
+                role: 'artisan',
+                spec: '🪔 Zellige',
+                prix: 250,
+                avatar: '🪔',
+                photo: UNSPLASH_ZELLIGE,
+                atelier: UNSPLASH_MEDINA,
+                citationFr: '« Chaque étoile de zellige est une porte vers le ciel. Je les assemble comme on prie. »',
+                citationAr: '« كل نجمة ف الزليج باب للسما. كنركبهم بحال الصلاة. »',
+                histoire: 'Aicha a été formée par son oncle, maître zelligeur de la médersa Bou Inania. Elle est aujourd\'hui l\'une des rares femmes maîtres dans cet art exigeant.',
+                bio: 'Maîtresse zelligiste de Fès. Panneaux de mosaïque sur mesure, 5 couleurs, des centaines d\'heures de patience.'
+            }];
+
+            // Contenu documentaire (résumés substantiels)
+            const DOC_CONTENT = {
+                poterie: {
+                    titre: 'La Poterie Marocaine',
+                    sous_titre: 'Art ancestral de la céramique — Terre, feu et traditions',
+                    resume: 'La poterie marocaine remonte à plus de 5000 ans. Des premières céramiques modelées à la main dans le Rif jusqu\'aux faïences bleues de Fès, chaque région a développé ses techniques propres. À Safi, les potiers utilisent une argile rouge riche en oxyde de fer. À Tamegroute, le vert profond est obtenu par une cuisson réductrice dans des fours enterrés. Les motifs tifinagh gravés dans l\'argile racontent l\'histoire des tribus berbères.',
+                    sections: [
+                        'Histoire & origines — Des traces archéologiques néolithiques aux ateliers de Fès et Safi.',
+                        'Matières et techniques — Argile rouge de Safi, argile blanche de Fès, modelage, tournage, cuisson réductrice.',
+                        'Symbolisme et décors — Losanges, triangles, mains de Fatima, croix, étoiles à 8 branches.',
+                        'Conservation — Nettoyage doux, protection contre le gel, stockage à température stable.'
+                    ]
+                },
+                tissage: {
+                    titre: 'Le Tissage Marocain',
+                    sous_titre: 'Tapis, kilims et tentures — L\'âme tissée du Maroc',
+                    resume: 'Le tissage berbère est pratiqué depuis plus de 4000 ans. Les tapis Beni Ouarain, avec leurs losanges noirs sur fond ivoire, sont devenus des icônes du design mondial. Chaque tapis est une autobiographie tissée : les motifs racontent des mariages, des naissances, des sécheresses. Les teintures naturelles — garance, indigo, pelures de grenade — donnent des couleurs qui se bonifient avec le temps.',
+                    sections: [
+                        'Histoire — Des premiers tissus néolithiques aux coopératives contemporaines.',
+                        'Techniques — Nœud berbère, kilim plat, métier horizontal, filage au fuseau, teinture végétale.',
+                        'Symbolisme — Losanges (fécondité), zigzags (eau), croix (points cardinaux), étoiles (protection).',
+                        'Entretien — Aspiration régulière, rotation, lavage professionnel tous les 3-5 ans.'
+                    ]
+                },
+                bijoux: {
+                    titre: 'La Bijouterie Marocaine',
+                    sous_titre: 'Argent, corail, ambre — L\'orfèvrerie du Souss et de l\'Anti-Atlas',
+                    resume: 'La bijouterie berbère en argent massif est l\'une des plus anciennes traditions orfèvrières du monde islamique. Tiznit est la capitale incontestée de cet art, avec des fibules triangulaires, des colliers de corail rouge et d\'ambre jaune. Chaque bijou est une amulette autant qu\'un ornement : la main de Fatima protège, l\'ambre absorbe les énergies négatives, l\'argent repousse le mauvais œil.',
+                    sections: [
+                        'Histoire — Des parures préhistoriques aux ateliers de Tiznit, l\'héritage juif et berbère.',
+                        'Techniques — Ciselure, filigrane, niello, granulation, travail de l\'argent 999/1000.',
+                        'Types et symbolisme — Fibules, khamsa, bracelets kholkhal, colliers, parures de tête.',
+                        'Entretien — Nettoyage au bicarbonate, conservation du corail, tests d\'authenticité.'
+                    ]
+                },
+                bois: {
+                    titre: 'Le Bois Sculpté Marocain',
+                    sous_titre: 'Thuya, cèdre et arganier — La poésie du bois',
+                    resume: 'Le thuya d\'Essaouira est un bois précieux aux veines tourbillonnantes, qui dégage une odeur de miel naturel. Les sculpteurs marocains le travaillent en marqueterie depuis des siècles. Le cèdre de l\'Atlas orne les plafonds des médersas et des palais. Chaque pièce est unique, sculptée à la main avec des outils transmis de père en fils.',
+                    sections: [
+                        'Essences et histoire — Thuya, cèdre, arganier, citronnier ; des Almoravides à nos jours.',
+                        'Techniques — Marqueterie, sculpture directe, moucharabieh, tour à bois traditionnel.',
+                        'Motifs géométriques — Étoiles, entrelacs, rosaces, calligraphies coufiques.',
+                        'Conservation — Cire d\'abeille, protection UV, restauration professionnelle.'
+                    ]
+                },
+                maroquinerie: {
+                    titre: 'La Maroquinerie Marocaine',
+                    sous_titre: 'Cuir tanné, teint et brodé — L\'héritage des tanneries de Fès',
+                    resume: 'La tannerie Chouara de Fès fonctionne depuis le XIe siècle avec des procédés presque inchangés. Les peaux sont trempées dans des cuves de chaux, puis dans des bains de tannin végétal, avant d\'être teintes au safran, à l\'indigo ou au henné. L\'odeur puissante de la tannerie est une expérience sensorielle inoubliable.',
+                    sections: [
+                        'La tannerie de Fès — Histoire millénaire, cuves de chaux, urine de pigeon, tannage végétal.',
+                        'Types et techniques — Cuir de chèvre, de vache, couture sellier, estampage, broderie.',
+                        'Symbolisme régional — Jaune safran de Fès, rouge de Marrakech, broderies d\'or de Tétouan.',
+                        'Entretien — Crème nourrissante, éviter l\'eau, rangement dans du tissu respirant.'
+                    ]
+                },
+                zellige: {
+                    titre: 'Le Zellige Marocain',
+                    sous_titre: 'Mosaïque de faïence — Géométrie sacrée',
+                    resume: 'Le zellige est l\'art de la mosaïque de faïence colorée. Né en Andalousie au VIIIe siècle, il a trouvé sa capitale à Fès sous les Mérinides. Chaque pièce est taillée à la marteline, une petite hachette, puis assemblée face contre terre pour former des étoiles à 8, 12 ou 16 branches. La précision est millimétrique.',
+                    sections: [
+                        'Histoire — De Médine Azahara à la médersa Bou Inania, l\'apogée mérinide.',
+                        'Fabrication — Argile blanche, émaux, double cuisson, découpe à la marteline, assemblage.',
+                        'Couleurs et symbolisme — Bleu cobalt (sagesse), vert (paradis), blanc (pureté), noir (limite).',
+                        'Ateliers et conservation — Reconnaître un vrai zellige, entretien, réparation.'
+                    ]
+                }
+            };
+
+            // État global
+            const state = {
+                currentUser: null,
+                users: [],
+                artisans: [...SEED_ARTISANS],
+                rdvs: [],
+                evaluations: [],
+                creations: [],
+                articles: [],
+                messages: {},
+                msgCount: 0
+            };
+
+            // Charger depuis localStorage
+            function loadState() {
+                try {
+                    const saved = localStorage.getItem('tawuri_state');
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        if (parsed.users) state.users = parsed.users;
+                        if (parsed.artisans) state.artisans = parsed.artisans;
+                        if (parsed.rdvs) state.rdvs = parsed.rdvs;
+                        if (parsed.evaluations) state.evaluations = parsed.evaluations;
+                        if (parsed.creations) state.creations = parsed.creations;
+                        if (parsed.articles) state.articles = parsed.articles;
+                        if (parsed.messages) state.messages = parsed.messages;
+                        if (parsed.msgCount) state.msgCount = parsed.msgCount;
+                        if (parsed.currentUser) state.currentUser = parsed.currentUser;
+                    }
+                } catch (e) { /* ignore */ }
+            }
+
+            function saveState() {
+                try {
+                    const toSave = {
+                        users: state.users,
+                        artisans: state.artisans,
+                        rdvs: state.rdvs,
+                        evaluations: state.evaluations,
+                        creations: state.creations,
+                        articles: state.articles,
+                        messages: state.messages,
+                        msgCount: state.msgCount,
+                        currentUser: state.currentUser
+                    };
+                    localStorage.setItem('tawuri_state', JSON.stringify(toSave));
+                } catch (e) { /* ignore */ }
+            }
+            loadState();
+
+            // ═══════════════════════════════════════
+            //  UTILITIES
+            // ═══════════════════════════════════════
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            function sanitizeInput(str) {
+                return str.replace(/[<>"']/g, '').trim();
+            }
+
+            function showToast(message, duration = 3200) {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.textContent = message;
+                toast.setAttribute('role', 'status');
+                container.appendChild(toast);
+                setTimeout(() => { if (toast.parentNode) toast.remove(); }, duration + 400);
+            }
+
+            function getConversationKey(email1, email2) {
+                return [email1, email2].sort().join('_');
+            }
+
+            function getMessages(email1, email2) {
+                const key = getConversationKey(email1, email2);
+                return state.messages[key] || [];
+            }
+
+            function addMessage(fromEmail, toEmail, text) {
+                const key = getConversationKey(fromEmail, toEmail);
+                if (!state.messages[key]) state.messages[key] = [];
+                const now = new Date();
+                const timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString()
+                    .padStart(2, '0');
+                state.messages[key].push({ from: fromEmail, text: text, time: timeStr, date: now.toISOString() });
+                state.msgCount++;
+                saveState();
+            }
+
+            function getContactsForUser(userEmail) {
+                const contacts = {};
+                // via messages
+                for (const [key, msgs] of Object.entries(state.messages)) {
+                    const emails = key.split('_');
+                    if (emails.includes(userEmail)) {
+                        const other = emails[0] === userEmail ? emails[1] : emails[0];
+                        if (!contacts[other]) contacts[other] = getContactInfo(other);
+                    }
+                }
+                // via rdvs
+                if (state.currentUser && state.currentUser.role === 'artisan') {
+                    for (const r of state.rdvs) {
+                        if (r.artisanEmail === userEmail && !contacts[r.etudiantEmail]) {
+                            contacts[r.etudiantEmail] = { nom: r.etudiant, email: r.etudiantEmail, avatar: '🧑‍🎓' };
+                        }
+                    }
+                } else {
+                    for (const a of state.artisans) {
+                        if (!contacts[a.email]) contacts[a.email] = { nom: a.nom, email: a.email,
+                        avatar: a.avatar };
+                    }
+                }
+                return Object.values(contacts);
+            }
+
+            function getContactInfo(email) {
+                for (const a of state.artisans) {
+                    if (a.email === email) return { nom: a.nom, email: email, avatar: a.avatar };
+                }
+                for (const u of state.users) {
+                    if (u.email === email) return { nom: u.nom, email: email, avatar: u.avatar || '🧑‍🎓' };
+                }
+                return { nom: email.split('@')[0], email: email, avatar: '🧑‍🎓' };
+            }
+
+            function artisanAvgNote(email) {
+                const evals = state.evaluations.filter(e => e.artisanEmail === email);
+                if (evals.length === 0) return null;
+                return evals.reduce((s, e) => s + e.note, 0) / evals.length;
+            }
+
+            // ═══════════════════════════════════════
+            //  NAVIGATION SPA
+            // ═══════════════════════════════════════
+            let currentPage = 'accueil';
+
+            function navigate(pageName) {
+                currentPage = pageName;
+                const main = document.getElementById('main-content');
+                main.innerHTML = '';
+                const pageDiv = document.createElement('div');
+                pageDiv.className = 'page active';
+                pageDiv.id = 'page-' + pageName;
+                main.appendChild(pageDiv);
+
+                // Mise à jour des boutons de navigation
+                document.querySelectorAll('nav .nav-links button').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-page') === pageName);
+                });
+
+                // Rendu
+                const renderers = {
+                    accueil: renderAccueil,
+                    explore: renderExplore,
+                    doc: renderDoc,
+                    profil: renderProfil,
+                    msg: renderMessagerie,
+                    dashboard: renderDashboard,
+                    guide: renderGuide,
+                    admin: renderAdmin
+                };
+                if (renderers[pageName]) renderers[pageName](pageDiv);
+                updateAuthArea();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                // Observer pour animations scroll
+                setTimeout(setupScrollAnimations, 100);
+            }
+
+            function updateAuthArea() {
+                const authArea = document.getElementById('auth-area');
+                if (state.currentUser) {
+                    authArea.innerHTML = `
+                <span class="user-badge">${state.currentUser.avatar||'👤'} ${escapeHTML(state.currentUser.nom)}</span>
+                <button onclick="logout()" aria-label="Se déconnecter">Se déconnecter</button>
+              `;
+                } else {
+                    authArea.innerHTML = `<button onclick="navigate('profil')" aria-label="Se connecter">🔒 Connexion</button>`;
+                }
+            }
+
+            function logout() {
+                state.currentUser = null;
+                saveState();
+                showToast('👋 Vous êtes déconnecté(e).');
+                updateAuthArea();
+                navigate('accueil');
+            }
+            window.logout = logout;
+            window.navigate = navigate;
+
+            // ═══════════════════════════════════════
+            //  SCROLL ANIMATIONS
+            // ═══════════════════════════════════════
+            function setupScrollAnimations() {
+                const els = document.querySelectorAll('.fade-on-scroll');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15 });
+                els.forEach(el => observer.observe(el));
+            }
+
+            // ═══════════════════════════════════════
+            //  PAGE: ACCUEIL
+            // ═══════════════════════════════════════
+            function renderAccueil(container) {
+                container.innerHTML = `
+              <div style="background:var(--forest);color:var(--cream);padding:60px 24px;text-align:center;position:relative;overflow:hidden;">
+                <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:url('${UNSPLASH_MEDINA}') center/cover;opacity:0.18;z-index:0;"></div>
+                <div style="position:relative;z-index:1;">
+                  <div style="font-family:Georgia,serif;font-size:3rem;color:var(--gold);">ⵜⴰⵡⵓⵔⵉ</div>
+                  <h1 style="font-family:Georgia,serif;font-size:2.4rem;margin:8px 0;">TAWURI</h1>
+                  <p style="font-size:1.3rem;color:var(--muted);max-width:600px;margin:0 auto;">L'Artisanat Marocain à portée de main — « Chaque geste est un héritage, chaque création est une âme. »</p>
+                  <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                    <button class="btn btn-gold" onclick="navigate('explore')" aria-label="Explorer les artisans">🔭 Explorer les artisans</button>
+                    <button class="btn btn-primary" onclick="navigate('profil')" aria-label="Rejoindre TAWURI">Rejoindre TAWURI →</button>
+                  </div>
+                </div>
+              </div>
+              <div style="max-width:1100px;margin:0 auto;padding:40px 20px;">
+                <p style="font-family:Georgia,serif;font-size:0.9rem;color:var(--gold);letter-spacing:2px;">LES ARTS MAROCAINS</p>
+                <h2 style="font-family:Georgia,serif;font-size:2rem;color:var(--forest);margin-bottom:24px;">Notre Patrimoine Vivant</h2>
+                <div class="grid-3">
+                  ${Object.entries(ARTISANAT_LABELS).map(([key,label],i)=>`
+                    <div class="card fade-on-scroll" style="text-align:center;cursor:pointer;" onclick="navigate('doc')" tabindex="0" role="button" aria-label="${label}">
+                      <div style="font-size:3rem;">${label.split(' ')[0]}</div>
+                      <h3 style="font-family:Georgia,serif;color:var(--forest);">${label.split(' ').slice(1).join(' ')}</h3>
+                      <p style="color:#666;font-size:0.85rem;">${['Art ancestral façonné à la main.','Tapis et tapisseries aux symboles traditionnels.','Argent, corail, ambre — orfèvrerie du Souss.','Thuya et cèdre ciselés d\'Essaouira.','Cuir tanné selon des procédés millénaires.','Mosaïques de faïence, signature de Fès.'][i]}</p>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="card-gold fade-on-scroll" style="margin-top:32px;text-align:center;">
+                  <p style="font-size:1.1rem;">📸 Suivez l'actualité de TAWURI sur Instagram</p>
+                  <a href="https://www.instagram.com/tawu.ri" target="_blank" rel="noopener" style="color:var(--forest);font-weight:bold;text-decoration:underline;" aria-label="Instagram TAWURI">@tawu.ri</a>
+                  <p style="color:#777;font-size:0.85rem;">Coulisses des ateliers, portraits d'artisans, nouvelles créations.</p>
+                </div>
+              </div>`;
+                setupScrollAnimations();
+            }
+
+            // ═══════════════════════════════════════
+            //  PAGE: EXPLORER
+            // ═══════════════════════════════════════
+            function renderExplore(container) {
+                let filterSpec = 'tous';
+                let filterVille = 'toutes';
+
+                function renderArtisans() {
+                    const grid = container.querySelector('#artisan-grid');
+                    if (!grid) return;
+                    let filtered = state.artisans;
+                    if (filterSpec !== 'tous') filtered = filtered.filter(a => a.spec.includes(filterSpec.replace(
+                        /[🏺🪡🪙🪵🎨🪔]/g, '').trim()));
+                    if (filterVille !== 'toutes') filtered = filtered.filter(a => a.ville === filterVille);
+                    grid.innerHTML = filtered.length === 0 ?
+                        '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:30px;">Aucun artisan trouvé pour ces critères.</p>' :
+                        filtered.map(a => `
+                  <div class="artisan-card fade-on-scroll">
+                    <img src="${a.photo}" alt="Atelier de ${escapeHTML(a.nom)} — ${escapeHTML(a.spec)}" loading="lazy" onerror="this.src='${UNSPLASH_ATELIER}'">
+                    <div class="artisan-body">
+                      <h3>${a.avatar} ${escapeHTML(a.nom)}</h3>
+                      <span class="spec">${escapeHTML(a.spec)}</span>
+                      <span style="color:#888;font-size:0.8rem;">📍 ${escapeHTML(a.ville)}</span>
+                      <div class="quote">${escapeHTML(a.citationFr)}</div>
+                      <div class="story">${escapeHTML(a.histoire)}</div>
+                      ${artisanAvgNote(a.email)?`<span style="color:var(--gold);">${'★'.repeat(Math.round(artisanAvgNote(a.email)))}${'☆'.repeat(5-Math.round(artisanAvgNote(a.email)))} ${artisanAvgNote(a.email).toFixed(1)}/5</span>`:'<span style="color:#aaa;">Pas encore évalué</span>'}
+                      <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;">
+                        <strong style="color:var(--gold);">${a.prix} DH / séance</strong>
+                        <button class="btn btn-sm btn-gold" onclick="reserverArtisan('${a.email}')" aria-label="Réserver avec ${escapeHTML(a.nom)}">Réserver</button>
+                      </div>
+                    </div>
+                  </div>
+                `).join('');
+                    setupScrollAnimations();
+                }
+                container.innerHTML = `
+              <div style="background:var(--forest);padding:30px 20px;color:var(--cream);">
+                <p style="font-size:0.85rem;color:var(--gold);letter-spacing:2px;">DÉCOUVERTE</p>
+                <h1 style="font-family:Georgia,serif;font-size:2rem;">Explorez les Artisans</h1>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+                  <select id="filter-spec" aria-label="Filtrer par spécialité" style="max-width:220px;" onchange="document._filterSpec=this.value;renderArtisansExplorer();">
+                    <option value="tous">🔍 Toutes les spécialités</option>
+                    ${SPECIALITES.map(s=>`<option value="${s}">${s}</option>`).join('')}
+                  </select>
+                  <select id="filter-ville" aria-label="Filtrer par ville" style="max-width:200px;" onchange="document._filterVille=this.value;renderArtisansExplorer();">
+                    <option value="toutes">📍 Toutes les villes</option>
+                    ${VILLES.map(v=>`<option value="${v}">${v}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div style="max-width:1100px;margin:0 auto;padding:30px 20px;">
+                <div class="grid-3" id="artisan-grid"></div>
+              </div>`;
+                document._filterSpec = 'tous';
+                document._filterVille = 'toutes';
+                window.renderArtisansExplorer = function() {
+                    filterSpec = document._filterSpec || 'tous';
+                    filterVille = document._filterVille || 'toutes';
+                    renderArtisans();
+                };
+                renderArtisans();
+            }
+
+            function reserverArtisan(email) {
+                if (!state.currentUser) {
+                    showToast('⚠️ Connectez-vous d\'abord pour réserver.');
+                    navigate('profil');
+                    return;
+                }
+                if (state.currentUser.role === 'artisan') {
+                    showToast('ℹ️ Les artisans ne peuvent pas réserver de rendez-vous.');
+                    return;
+                }
+                const artisan = state.artisans.find(a => a.email === email);
+                if (!artisan) return;
+                const creneaux = ['Lun 09:00', 'Lun 11:00', 'Lun 14:00', 'Mar 09:00', 'Mar 14:00', 'Mer 10:00',
+                    'Jeu 09:00', 'Jeu 15:00', 'Ven 10:00'
+                ];
+                const taken = state.rdvs.filter(r => r.artisanEmail === email && r.status !== 'annulé').map(r => r
+                    .creneau);
+                const available = creneaux.filter(c => !taken.includes(c));
+                if (available.length === 0) {
+                    showToast('📅 Aucun créneau disponible pour cet artisan.');
+                    return;
+                }
+                const choix = prompt('Créneaux disponibles :\n' + available.join('\n') +
+                    '\n\nEntrez le créneau souhaité :', available[0]);
+                if (!choix || !available.includes(choix.trim())) {
+                    if (choix) showToast('⚠️ Créneau invalide.');
+                    return;
+                }
+                const rdv = {
+                    id: state.rdvs.length + 1,
+                    etudiant: state.currentUser.nom,
+                    etudiantEmail: state.currentUser.email,
+                    artisan: artisan.nom,
+                    artisanEmail: artisan.email,
+                    artisanAvatar: artisan.avatar,
+                    creneau: choix.trim(),
+                    status: 'confirmé'
+                };
+                state.rdvs.push(rdv);
+                saveState();
+                showToast(`✅ RDV confirmé avec ${artisan.nom} — ${choix.trim()}`);
+            }
+            window.reserverArtisan = reserverArtisan;
+
+            // ═══════════════════════════════════════
+            //  PAGE: DOCUMENTATION
+            // ═══════════════════════════════════════
+            function renderDoc(container) {
+                let activeDoc = 'poterie';
+
+                function renderDocContent() {
+                    const content = container.querySelector('#doc-content');
+                    if (!content) return;
+                    const data = DOC_CONTENT[activeDoc];
+                    const artisanSample = state.artisans.find(a => a.spec.includes(Object.keys(ARTISANAT_LABELS).find(k =>
+                        k === activeDoc ? true : false)));
+                    content.innerHTML = `
+                <div style="background:var(--forest);padding:30px 20px;color:var(--cream);">
+                  <h1 style="font-family:Georgia,serif;">${ARTISANAT_LABELS[activeDoc].split(' ').slice(0,1)[0]} ${data.titre}</h1>
+                  <p style="color:var(--mint);">${data.sous_titre}</p>
+                </div>
+                <div style="max-width:900px;margin:0 auto;padding:30px 20px;">
+                  <div class="card fade-on-scroll">
+                    <p style="font-size:1.05rem;line-height:1.8;">${data.resume}</p>
+                  </div>
+                  <h3 style="font-family:Georgia,serif;color:var(--forest);margin-top:24px;">Sections du guide</h3>
+                  ${data.sections.map((s,i)=>`
+                    <div class="card fade-on-scroll" style="border-left:4px solid var(--gold);">
+                      <strong style="color:var(--forest);">Section ${i+1}</strong>
+                      <p style="color:#444;">${s}</p>
+                    </div>
+                  `).join('')}
+                  <div class="card-gold fade-on-scroll" style="text-align:center;margin-top:20px;">
+                    <p>📄 Le guide PDF complet est disponible dans l'application desktop TAWURI.</p>
+                    <p style="font-size:0.85rem;color:#666;">Chaque guide contient 4 sections détaillées avec histoire, techniques, symbolisme et conservation.</p>
+                  </div>
+                  ${artisanSample?`
+                    <div class="card fade-on-scroll" style="margin-top:16px;">
+                      <h4 style="color:var(--forest);">🏺 Artisan(e) à découvrir</h4>
+                      <p><strong>${artisanSample.avatar} ${escapeHTML(artisanSample.nom)}</strong> — ${escapeHTML(artisanSample.ville)}</p>
+                      <p style="font-style:italic;">${escapeHTML(artisanSample.citationFr)}</p>
+                    </div>`:''}
+                </div>`;
+                    setupScrollAnimations();
+                }
+                container.innerHTML = `
+              <div style="display:flex;flex-wrap:wrap;min-height:60vh;">
+                <div style="background:var(--forest);width:240px;flex-shrink:0;padding:20px 0;color:var(--cream);">
+                  <p style="padding:0 16px;color:var(--gold);font-size:0.8rem;letter-spacing:2px;">DOCUMENTATION</p>
+                  <div class="geometric-line" style="margin:8px 16px;"></div>
+                  ${Object.entries(ARTISANAT_LABELS).map(([key,label])=>`
+                    <button class="doc-nav-btn" data-doc="${key}" style="display:block;width:100%;text-align:left;padding:14px 16px;background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:0.9rem;transition:0.2s;" aria-label="${label}">${label}</button>
+                  `).join('')}
+                </div>
+                <div style="flex:1;min-width:300px;" id="doc-content"></div>
+              </div>`;
+                renderDocContent();
+                // Écouteurs sur les boutons doc
+                container.querySelectorAll('.doc-nav-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        activeDoc = this.getAttribute('data-doc');
+                        container.querySelectorAll('.doc-nav-btn').forEach(b => b.style.background =
+                            'transparent');
+                        this.style.background = 'var(--forest-m)';
+                        this.style.color = 'var(--gold)';
+                        renderDocContent();
+                    });
+                });
+                // Activer le premier
+                const firstBtn = container.querySelector('.doc-nav-btn');
+                if (firstBtn) { firstBtn.style.background = 'var(--forest-m)';
+                    firstBtn.style.color = 'var(--gold)'; }
+            }
+
+            // ═══════════════════════════════════════
+            //  PAGE: PROFIL (inscription / connexion)
+            // ═══════════════════════════════════════
+            function renderProfil(container) {
+                if (state.currentUser) {
+                    renderProfilConnected(container);
+                } else {
+                    renderProfilForms(container);
+                }
+            }
+
+            function renderProfilForms(container) {
+                let activeTab = 'inscription';
+                let role = 'je';
+
+                function renderTabs() {
+                    container.innerHTML = `
+                <div style="max-width:700px;margin:0 auto;padding:30px 20px;">
+                  <h1 style="font-family:Georgia,serif;color:var(--forest);">Votre espace TAWURI</h1>
+                  <div style="display:flex;gap:4px;margin:16px 0;">
+                    <button id="tab-insc" class="btn ${activeTab==='inscription'?'btn-gold':'btn-outline'}" style="border-radius:24px;">S'inscrire</button>
+                    <button id="tab-conn" class="btn ${activeTab==='connexion'?'btn-gold':'btn-outline'}" style="border-radius:24px;">Se connecter</button>
+                  </div>
+                  <div id="tab-content" class="card"></div>
+                </div>`;
+                    const tabContent = container.querySelector('#tab-content');
+                    if (activeTab === 'inscription') renderInscriptionForm(tabContent);
+                    else renderConnexionForm(tabContent);
+                    container.querySelector('#tab-insc').addEventListener('click', () => { activeTab =
+                        'inscription';
+                        renderTabs(); });
+                    container.querySelector('#tab-conn').addEventListener('click', () => { activeTab = 'connexion';
+                        renderTabs(); });
+                }
+
+                function renderInscriptionForm(parent) {
+                    parent.innerHTML = `
+                <h3 style="font-family:Georgia,serif;color:var(--forest);">Créer un compte</h3>
+                <p style="color:#888;font-size:0.85rem;">Choisissez votre rôle sur la plateforme</p>
+                <div style="display:flex;gap:8px;margin:12px 0;">
+                  <button id="role-etudiant" class="btn ${role==='je'?'btn-gold':'btn-outline'}" style="border-radius:24px;">🧑‍🎓 Étudiant</button>
+                  <button id="role-artisan" class="btn ${role==='art'?'btn-gold':'btn-outline'}" style="border-radius:24px;">🏺 Artisan</button>
+                </div>
+                <form id="form-inscription" onsubmit="return false;">
+                  <div class="form-group"><label for="reg-nom">Nom complet *</label><input id="reg-nom" required aria-required="true"></div>
+                  <div class="form-group"><label for="reg-email">Email *</label><input type="email" id="reg-email" required aria-required="true"></div>
+                  <div class="form-group"><label for="reg-tel">Téléphone</label><input id="reg-tel"></div>
+                  <div class="form-group"><label for="reg-pwd">Mot de passe *</label><input type="password" id="reg-pwd" required aria-required="true" minlength="4"></div>
+                  <div class="form-group"><label for="reg-ville">Ville *</label><select id="reg-ville" required aria-required="true">${VILLES.map(v=>`<option value="${v}">${v}</option>`).join('')}</select></div>
+                  <div id="artisan-fields" style="display:${role==='art'?'block':'none'};">
+                    <div class="form-group"><label for="reg-spec">Spécialité *</label><select id="reg-spec">${SPECIALITES.map(s=>`<option value="${s}">${s}</option>`).join('')}</select></div>
+                    <div class="form-group"><label for="reg-bio">Description de l'atelier</label><textarea id="reg-bio" rows="2"></textarea></div>
+                    <div class="form-group"><label for="reg-prix">Prix de la séance (DH) *</label><input type="number" id="reg-prix" value="150" min="50"></div>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;" id="btn-insc-submit">Créer mon compte →</button>
+                </form>
+                <div class="card-gold" style="margin-top:16px;">
+                  <p><strong>💰 Commission d'inscription : 25 DH</strong></p>
+                  <p style="font-size:0.8rem;color:#666;">Paiement sécurisé simulé — Compte activé immédiatement</p>
+                  <button class="btn btn-gold" id="btn-payer" style="width:100%;">💳 Payer & Activer →</button>
+                </div>`;
+                    // Écouteurs
+                    parent.querySelector('#role-etudiant').addEventListener('click', () => { role = 'je';
+                        renderInscriptionForm(parent); });
+                    parent.querySelector('#role-artisan').addEventListener('click', () => { role = 'art';
+                        renderInscriptionForm(parent); });
+                    parent.querySelector('#btn-insc-submit').addEventListener('click', () => {
+                        const nom = sanitizeInput(document.getElementById('reg-nom').value);
+                        const email = sanitizeInput(document.getElementById('reg-email').value.toLowerCase());
+                        const pwd = document.getElementById('reg-pwd').value;
+                        const ville = document.getElementById('reg-ville').value;
+                        if (!nom || !email || !pwd || !ville) {
+                            showToast('⚠️ Remplissez tous les champs obligatoires.');
+                            return;
+                        }
+                        if (role === 'art') {
+                            const spec = document.getElementById('reg-spec').value;
+                            const prix = parseInt(document.getElementById('reg-prix').value);
+                            if (!spec || !prix || prix <= 0) {
+                                showToast('⚠️ Remplissez la spécialité et le prix.');
+                                return;
+                            }
+                        }
+                        const exists = [...state.users, ...state.artisans].some(u => u.email === email);
+                        if (exists) { showToast('⚠️ Cet email est déjà utilisé.');
+                            return; }
+                        showToast('✅ Compte créé ! Cliquez sur "Payer & Activer".');
+                    });
+                    parent.querySelector('#btn-payer').addEventListener('click', () => {
+                        const nom = sanitizeInput(document.getElementById('reg-nom').value);
+                        const email = sanitizeInput(document.getElementById('reg-email').value.toLowerCase());
+                        const tel = sanitizeInput(document.getElementById('reg-tel').value);
+                        const ville = document.getElementById('reg-ville').value;
+                        const pwd = document.getElementById('reg-pwd').value;
+                        if (!nom || !email || !pwd || !ville) {
+                            showToast('⚠️ Remplissez tous les champs avant de payer.');
+                            return;
+                        }
+                        const exists = [...state.users, ...state.artisans].some(u => u.email === email);
+                        if (exists) { showToast('⚠️ Email déjà utilisé.');
+                            return; }
+                        let spec = '',
+                            bio = '',
+                            prix = 150,
+                            avatar = '🧑‍🎓';
+                        if (role === 'art') {
+                            spec = document.getElementById('reg-spec').value;
+                            bio = document.getElementById('reg-bio').value.trim();
+                            prix = parseInt(document.getElementById('reg-prix').value) || 150;
+                            avatar = spec.split(' ')[0] || '🏺';
+                        }
+                        const user = { nom, email, tel, ville, role: role === 'art' ? 'artisan' : 'je', spec,
+                            bio, prix, avatar };
+                        state.users.push(user);
+                        state.currentUser = user;
+                        if (role === 'art') state.artisans.push({ ...user, id: 'a' + Date.now(),
+                            photo: UNSPLASH_ATELIER, atelier: UNSPLASH_ATELIER, citationFr: '',
+                            citationAr: '', histoire: '' });
+                        saveState();
+                        updateAuthArea();
+                        showToast(`💳 Paiement de 25 DH accepté. Bienvenue, ${nom} !`);
+                        setTimeout(() => navigate('profil'), 600);
+                    });
+                }
+
+                function renderConnexionForm(parent) {
+                    parent.innerHTML = `
+                <h3 style="font-family:Georgia,serif;color:var(--forest);">Se connecter</h3>
+                <form onsubmit="return false;">
+                  <div class="form-group"><label for="conn-email">Email</label><input type="email" id="conn-email" required aria-required="true"></div>
+                  <div class="form-group"><label for="conn-pwd">Mot de passe</label><input type="password" id="conn-pwd" required aria-required="true"></div>
+                  <button class="btn btn-primary" style="width:100%;" id="btn-conn-submit">Se connecter →</button>
+                </form>
+                <p style="text-align:center;margin-top:12px;color:#888;">Nouveau sur TAWURI ? <a href="#" style="color:var(--forest);" onclick="document.getElementById('tab-insc').click();return false;">Créez un compte</a></p>`;
+                    parent.querySelector('#btn-conn-submit').addEventListener('click', () => {
+                        const email = sanitizeInput(document.getElementById('conn-email').value
+                    .toLowerCase());
+                        const pwd = document.getElementById('conn-pwd').value;
+                        if (!email || !pwd) { showToast('⚠️ Remplissez tous les champs.');
+                            return; }
+                        let found = state.users.find(u => u.email === email) || state.artisans.find(a =>
+                            a.email === email);
+                        if (!found) {
+                            found = { nom: email.split('@')[0], email, tel: '', ville: 'Marrakech',
+                                role: 'je', spec: '', bio: '', prix: 0, avatar: '🧑‍🎓' };
+                        }
+                        state.currentUser = found;
+                        saveState();
+                        updateAuthArea();
+                        showToast(`✅ Connecté(e). Bonjour, ${found.nom} !`);
+                        setTimeout(() => navigate('profil'), 500);
+                    });
+                }
+                renderTabs();
+            }
+
+            function renderProfilConnected(container) {
+                const u = state.currentUser;
+                const myRdvs = u.role === 'artisan' ? state.rdvs.filter(r => r.artisanEmail === u.email && r.status !==
+                    'annulé') : state.rdvs.filter(r => r.etudiantEmail === u.email && r.status !== 'annulé');
+                const myArticles = u.role === 'artisan' ? state.articles.filter(a => a.artisan === u.email) : [];
+                const myEvals = u.role !== 'artisan' ? state.evaluations.filter(e => e.etudiant === u.nom) : state
+                    .evaluations.filter(e => e.artisanEmail === u.email);
+                const myCreations = state.creations.filter(c => c.auteur === u.nom);
+                container.innerHTML = `
+              <div style="max-width:900px;margin:0 auto;padding:30px 20px;">
+                <div class="card-dark" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+                  <div style="font-size:3rem;">${u.avatar||'👤'}</div>
+                  <div style="flex:1;">
+                    <h2 style="font-family:Georgia,serif;color:var(--cream);">${escapeHTML(u.nom)}</h2>
+                    <p style="color:var(--mint);">${u.role==='artisan'?'🏺 Artisan — '+escapeHTML(u.spec||''):'🧑‍🎓 Étudiant'}</p>
+                    <p style="color:var(--sage);">🟢 En ligne</p>
+                    <p style="color:var(--muted);font-size:0.85rem;">📧 ${escapeHTML(u.email)} | 📍 ${escapeHTML(u.ville||'')}</p>
+                  </div>
+                  <button class="btn btn-sm" style="background:#5c1a1a;color:var(--red);" onclick="logout()">Se déconnecter</button>
+                </div>
+                <div class="geometric-line"></div>
+                ${u.role==='artisan'?renderArtisanTabs(myRdvs,myArticles,myEvals):renderEtudiantTabs(myRdvs,myEvals,myCreations)}
+              </div>`;
+            }
+
+            function renderEtudiantTabs(myRdvs, myEvals, myCreations) {
+                return `
+              <div style="display:flex;gap:8px;margin:16px 0;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm active-tab" data-tab="rdv-tab">🗓 Mes RDV (${myRdvs.length})</button>
+                <button class="btn btn-outline btn-sm" data-tab="eval-tab">⭐ Évaluer</button>
+                <button class="btn btn-outline btn-sm" data-tab="crea-tab">🎨 Mes créations (${myCreations.length})</button>
+              </div>
+              <div id="rdv-tab" class="tab-panel">
+                ${myRdvs.length===0?'<p style="color:#888;">Aucun rendez-vous.</p>':myRdvs.map(r=>`
+                  <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+                    <span>${r.artisanAvatar||'🏺'} <strong>${escapeHTML(r.artisan)}</strong> — ${r.creneau} <span style="color:var(--mint);">(${r.status})</span></span>
+                    <button class="btn btn-sm btn-danger" onclick="annulerRdv(${r.id})">Annuler</button>
+                  </div>`).join('')}
+              </div>
+              <div id="eval-tab" class="tab-panel" style="display:none;">
+                ${state.artisans.map(a=>`
+                  <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+                    <span>${a.avatar} ${escapeHTML(a.nom)} — ${escapeHTML(a.spec)}</span>
+                    <button class="btn btn-sm btn-gold" onclick="evaluerArtisan('${a.email}','${escapeHTML(a.nom)}')">Évaluer ★</button>
+                  </div>`).join('')}
+                ${myEvals.length>0?'<h4 style="margin-top:16px;">Mes évaluations données</h4>'+myEvals.map(e=>`<div class="card"><span style="color:var(--gold);">${'★'.repeat(e.note)}${'☆'.repeat(5-e.note)}</span> — ${escapeHTML(e.artisanNom)} ${e.comment?': '+escapeHTML(e.comment):''}</div>`).join(''):''}
+              </div>
+              <div id="crea-tab" class="tab-panel" style="display:none;">
+                <div class="card">
+                  <h4>Partager une création</h4>
+                  <div class="form-group"><label>Titre</label><input id="crea-titre"></div>
+                  <div class="form-group"><label>Emoji</label><input id="crea-emoji" value="🎨"></div>
+                  <div class="form-group"><label>Description</label><textarea id="crea-desc" rows="2"></textarea></div>
+                  <button class="btn btn-primary" onclick="partagerCreation()">Partager →</button>
+                </div>
+                ${myCreations.map(c=>`<div class="card"><span style="font-size:1.5rem;">${c.emoji}</span> <strong>${escapeHTML(c.titre)}</strong> — ${c.date}</div>`).join('')}
+              </div>`;
+            }
+
+            function renderArtisanTabs(myRdvs, myArticles, myEvals) {
+                return `
+              <div style="display:flex;gap:8px;margin:16px 0;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm active-tab" data-tab="artcal-tab">🗓 Calendrier (${myRdvs.length})</button>
+                <button class="btn btn-outline btn-sm" data-tab="artcat-tab">🏺 Catalogue (${myArticles.length})</button>
+              </div>
+              <div id="artcal-tab" class="tab-panel">
+                ${myRdvs.length===0?'<p style="color:#888;">Aucun rendez-vous.</p>':myRdvs.map(r=>`
+                  <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+                    <span>👤 <strong>${escapeHTML(r.etudiant)}</strong> — ${r.creneau} <span style="color:var(--mint);">(${r.status})</span></span>
+                    ${r.status!=='annulé'?`<button class="btn btn-sm btn-primary" onclick="confirmerRdv(${r.id})">✅ Confirmer</button>`:''}
+                  </div>`).join('')}
+              </div>
+              <div id="artcat-tab" class="tab-panel" style="display:none;">
+                <button class="btn btn-gold btn-sm" onclick="ajouterArticle()">+ Ajouter un article</button>
+                ${myArticles.map(a=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><span>${a.emoji} <strong>${escapeHTML(a.nom)}</strong> — ${a.prix} DH</span><button class="btn btn-sm btn-danger" onclick="supprimerArticle(${a.id})">🗑</button></div>`).join('')}
+                ${myEvals.length>0?'<h4 style="margin-top:16px;">⭐ Évaluations reçues</h4>'+myEvals.map(e=>`<div class="card">${'★'.repeat(e.note)} par ${escapeHTML(e.etudiant)}</div>`).join(''):''}
+              </div>`;
+            }
+
+            // Tab switching dans profil
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('active-tab') || e.target.closest('.active-tab')) {
+                    const btn = e.target.closest('.active-tab');
+                    const tabName = btn.getAttribute('data-tab');
+                    const container = btn.closest('.page') || document;
+                    container.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+                    const panel = container.querySelector('#' + tabName);
+                    if (panel) panel.style.display = 'block';
+                    container.querySelectorAll('.active-tab').forEach(b => b.classList.remove('btn-gold'));
+                    btn.classList.add('btn-gold');
+                }
+            });
+            window.annulerRdv = function(id) {
+                const rdv = state.rdvs.find(r => r.id === id);
+                if (rdv) { rdv.status = 'annulé';
+                    saveState();
+                    showToast('🗑 Rendez-vous annulé.');
+                    navigate('profil'); }
+            };
+            window.confirmerRdv = function(id) {
+                const rdv = state.rdvs.find(r => r.id === id);
+                if (rdv) { rdv.status = 'confirmé';
+                    saveState();
+                    showToast('✅ Rendez-vous confirmé.');
+                    navigate('profil'); }
+            };
+            window.evaluerArtisan = function(email, nom) {
+                const note = parseInt(prompt('Note de 1 à 5 pour ' + nom + ' :', '5'));
+                if (!note || note < 1 || note > 5) return;
+                const comment = prompt('Commentaire (optionnel) :', '');
+                state.evaluations.push({ artisanEmail: email, artisanNom: nom, etudiant: state.currentUser.nom,
+                    note, comment: comment || '', date: new Date().toLocaleDateString('fr') });
+                saveState();
+                showToast(`⭐ Évaluation envoyée à ${nom} (${note}/5)`);
+                navigate('profil');
+            };
+            window.partagerCreation = function() {
+                const titre = sanitizeInput(document.getElementById('crea-titre')?.value || '');
+                const emoji = sanitizeInput(document.getElementById('crea-emoji')?.value || '🎨');
+                const desc = document.getElementById('crea-desc')?.value.trim() || '';
+                if (!titre) { showToast('⚠️ Donnez un titre.');
+                    return; }
+                state.creations.push({ id: state.creations.length + 1, titre, emoji, desc, auteur: state.currentUser
+                        .nom, likes: 0, date: new Date().toLocaleDateString('fr') });
+                saveState();
+                showToast(`🎨 Création « ${titre} » partagée !`);
+                navigate('profil');
+            };
+            window.ajouterArticle = function() {
+                const nom = sanitizeInput(prompt('Nom de l\'article :', '') || '');
+                if (!nom) return;
+                const emoji = sanitizeInput(prompt('Emoji :', '🏺') || '🏺');
+                const prix = parseInt(prompt('Prix (DH) :', '100') || '100');
+                const desc = prompt('Description :', '') || '';
+                state.articles.push({ id: state.articles.length + 1, artisan: state.currentUser.email,
+                    artisanNom: state.currentUser.nom, nom, emoji, prix, desc });
+                saveState();
+                showToast('✅ Article ajouté au catalogue.');
+                navigate('profil');
+            };
+            window.supprimerArticle = function(id) {
+                if (confirm('Supprimer cet article ?')) {
+                    state.articles = state.articles.filter(a => a.id !== id);
+                    saveState();
+                    showToast('🗑 Article supprimé.');
+                    navigate('profil');
+                }
+            };
+
+            // ═══════════════════════════════════════
+            //  PAGE: MESSAGERIE
+            // ═══════════════════════════════════════
+            function renderMessagerie(container) {
+                if (!state.currentUser) {
+                    container.innerHTML =
+                        '<div style="text-align:center;padding:60px;"><p style="color:var(--muted);">🔒 Connectez-vous pour accéder à la messagerie.</p></div>';
+                    return;
+                }
+                const u = state.currentUser;
+                const contacts = getContactsForUser(u.email);
+                let activeContact = null;
+
+                function renderChat() {
+                    const sidebar = container.querySelector('#msg-sidebar');
+                    const chatArea = container.querySelector('#msg-chat');
+                    if (!sidebar || !chatArea) return;
+                    // Trier contacts par dernier message
+                    contacts.sort((a, b) => {
+                        const msgsA = getMessages(u.email, a.email);
+                        const msgsB = getMessages(u.email, b.email);
+                        const tA = msgsA.length ? msgsA[msgsA.length - 1].date : '';
+                        const tB = msgsB.length ? msgsB[msgsB.length - 1].date : '';
+                        return tB.localeCompare(tA);
+                    });
+                    sidebar.innerHTML = contacts.length === 0 ?
+                        '<p style="color:var(--muted);padding:16px;">Aucune conversation.</p>' :
+                        contacts.map(c => {
+                            const msgs = getMessages(u.email, c.email);
+                            const last = msgs.length ? msgs[msgs.length - 1].text.substring(0, 35) +
+                                '...' : 'Démarrer une conversation';
+                            return `<button class="contact-btn" data-email="${c.email}" style="display:block;width:100%;text-align:left;padding:12px;background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--text);cursor:pointer;font-size:0.85rem;" aria-label="Conversation avec ${escapeHTML(c.nom)}">${c.avatar} ${escapeHTML(c.nom)}<br><small style="color:var(--muted);">${escapeHTML(last)}</small></button>`;
+                        }).join('');
+                    if (activeContact) {
+                        renderChatMessages(chatArea, activeContact);
+                    } else {
+                        chatArea.innerHTML =
+                            '<p style="text-align:center;color:var(--muted);padding:40px;">Sélectionnez une conversation</p>';
+                    }
+                    // Écouteurs
+                    sidebar.querySelectorAll('.contact-btn').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            activeContact = contacts.find(c => c.email === this.getAttribute(
+                                'data-email'));
+                            renderChat();
+                        });
+                    });
+                }
+
+                function renderChatMessages(chatArea, contact) {
+                    const msgs = getMessages(u.email, contact.email);
+                    chatArea.innerHTML = `
+                <div style="background:var(--forest);padding:12px;color:var(--cream);display:flex;align-items:center;gap:8px;">
+                  <span style="font-size:1.5rem;">${contact.avatar}</span>
+                  <strong>${escapeHTML(contact.nom)}</strong>
+                </div>
+                <div id="chat-messages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;max-height:400px;min-height:300px;background:var(--cream);">
+                  ${msgs.length===0?'<p style="text-align:center;color:#aaa;">Aucun message. Dites bonjour !</p>':''}
+                  ${msgs.map(m=>`
+                    <div class="chat-bubble ${m.from===u.email?'sent':'received'}">
+                      <div>${escapeHTML(m.text)}</div>
+                      <small style="opacity:0.6;">${m.time}</small>
+                    </div>
+                  `).join('')}
+                </div>
+                <div style="display:flex;padding:8px;background:var(--white);border-top:1px solid #ddd;">
+                  <input id="msg-input" placeholder="Votre message..." aria-label="Saisir un message" style="flex:1;margin-right:8px;">
+                  <button class="btn btn-gold btn-sm" id="btn-send-msg" aria-label="Envoyer le message">➤ Envoyer</button>
+                </div>`;
+                    const msgContainer = chatArea.querySelector('#chat-messages');
+                    if (msgContainer) msgContainer.scrollTop = msgContainer.scrollHeight;
+                    chatArea.querySelector('#btn-send-msg').addEventListener('click', () => sendMsg(contact,
+                    chatArea));
+                    chatArea.querySelector('#msg-input').addEventListener('keydown', (e) => { if (e.key ===
+                            'Enter') sendMsg(contact, chatArea); });
+                }
+
+                function sendMsg(contact, chatArea) {
+                    const input = chatArea.querySelector('#msg-input');
+                    const text = sanitizeInput(input.value);
+                    if (!text) return;
+                    const spamWords = ['spam', 'insulte', 'arnaque', 'escroquerie', 'merde', 'idiot', 'imbecile',
+                        'cretin'
+                    ];
+                    if (spamWords.some(w => text.toLowerCase().includes(w))) {
+                        showToast('⚠️ Message refusé : contenu inapproprié.');
+                        input.value = '';
+                        return;
+                    }
+                    addMessage(u.email, contact.email, text);
+                    input.value = '';
+                    renderChatMessages(chatArea, contact);
+                    // Simulation réponse auto
+                    if (contact.email.includes('@tawuri.ma')) {
+                        setTimeout(() => {
+                            const reponses = [
+                                'Merci pour votre message ! Je suis à l\'atelier, je vous réponds dès que possible 🙏',
+                                'Bonjour ! Oui, je suis disponible pour un rendez-vous la semaine prochaine.',
+                                'Avec plaisir ! Vous pouvez venir voir mon travail à l\'atelier.',
+                                'Choukran ! À bientôt inchallah ✨'
+                            ];
+                            const rep = reponses[Math.floor(Math.random() * reponses.length)];
+                            addMessage(contact.email, u.email, rep);
+                            renderChatMessages(chatArea, contact);
+                            showToast('💬 Nouveau message de ' + contact.nom);
+                        }, 1200);
+                    }
+                }
+                container.innerHTML = `
+              <div style="display:flex;min-height:60vh;max-width:1000px;margin:0 auto;">
+                <div id="msg-sidebar" style="width:260px;background:var(--forest);overflow-y:auto;flex-shrink:0;"></div>
+                <div id="msg-chat" style="flex:1;display:flex;flex-direction:column;background:var(--cream);"></div>
+              </div>`;
+                renderChat();
+            }
+
+            // ═══════════════════════════════════════
+            //  PAGE: TABLEAU DE BORD
+            // ═══════════════════════════════════════
+            function renderDashboard(container) {
+                if (!state.currentUser) {
+                    container.innerHTML =
+                        '<div style="text-align:center;padding:60px;"><p style="color:var(--muted);">📊 Connectez-vous pour accéder à votre tableau de bord.</p><button class="btn btn-primary" onclick="navigate(\'profil\')">Accéder à mon profil →</button></div>';
+                    return;
+                }
+                const u = state.currentUser;
+                const myRdvs = u.role === 'artisan' ? state.rdvs.filter(r => r.artisanEmail === u.email) : state.rdvs
+                    .filter(r => r.etudiantEmail === u.email);
+                const myArticles = u.role === 'artisan' ? state.articles.filter(a => a.artisan === u.email) : [];
+                const myEvals = u.role !== 'artisan' ? state.evaluations.filter(e => e.etudiant === u.nom) : state
+                    .evaluations.filter(e => e.artisanEmail === u.email);
+                const myCreations = state.creations.filter(c => c.auteur === u.nom);
+                const totalMsgs = Object.values(state.messages).flat().filter(m => m.from === u.email).length;
+                const avg = artisanAvgNote(u.email);
+                container.innerHTML = `
+              <div style="max-width:1000px;margin:0 auto;padding:30px 20px;">
+                <p style="color:var(--gold);font-size:0.85rem;letter-spacing:2px;">TABLEAU DE BORD</p>
+                <h1 style="font-family:Georgia,serif;color:var(--forest);">Bonjour, ${escapeHTML(u.nom)} ${u.avatar||'👋'}</h1>
+                <p style="color:#888;">${new Date().toLocaleDateString('fr',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
+                <div class="grid-2" style="margin-top:20px;">
+                  <div class="card" style="text-align:center;"><span style="font-size:2rem;">🗓</span><h3>${myRdvs.length}</h3><p>Rendez-vous</p></div>
+                  ${u.role==='artisan'?`<div class="card" style="text-align:center;"><span style="font-size:2rem;">🏺</span><h3>${myArticles.length}</h3><p>Articles</p></div>`:''}
+                  <div class="card" style="text-align:center;"><span style="font-size:2rem;">⭐</span><h3>${avg?avg.toFixed(1)+'/5':'—'}</h3><p>Note moyenne</p></div>
+                  <div class="card" style="text-align:center;"><span style="font-size:2rem;">💬</span><h3>${totalMsgs}</h3><p>Messages envoyés</p></div>
+                  ${u.role!=='artisan'?`<div class="card" style="text-align:center;"><span style="font-size:2rem;">🎨</span><h3>${myCreations.length}</h3><p>Créations</p></div>`:''}
+                </div>
+                <div class="geometric-line"></div>
+                <h3 style="font-family:Georgia,serif;color:var(--forest);">Actions rapides</h3>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  ${u.role==='artisan'?`<button class="btn btn-primary btn-sm" onclick="navigate('profil')">🏺 Gérer mon catalogue</button>`:`<button class="btn btn-primary btn-sm" onclick="navigate('explore')">🗓 Réserver un RDV</button>`}
+                  <button class="btn btn-outline btn-sm" onclick="navigate('explore')">🔭 Explorer</button>
+                  <button class="btn btn-outline btn-sm" onclick="navigate('msg')">💬 Messagerie</button>
+                </div>
+              </div>`;
+            }
+
+            // ═══════════════════════════════════════
+            //  PAGE: GUIDE
+            // ═══════════════════════════════════════
+            function renderGuide(container) {
+                container.innerHTML = `
+              <div style="max-width:900px;margin:0 auto;padding:30px 20px;">
+                <p style="color:var(--gold);font-size:0.85rem;letter-spacing:2px;">📘 GUIDE D'UTILISATION</p>
+                <h1 style="font-family:Georgia,serif;color:var(--forest);">Bienvenue sur TAWURI</h1>
+                <p style="color:#555;margin-bottom:20px;">Découvrez comment utiliser la plateforme, que vous soyez étudiant ou artisan.</p>
+                ${[
+                  {title:'1. Créer un compte',body:'Rendez-vous dans l\'onglet « Profil », choisissez « S\'inscrire », remplissez vos informations et sélectionnez votre rôle. Si vous êtes artisan, précisez votre spécialité et le prix de la séance. Le paiement de 25 DH est une simulation — votre compte est activé immédiatement.'},
+                  {title:'2. Se connecter',body:'Allez dans « Profil » → « Se connecter », entrez votre email et mot de passe. Pour vous déconnecter, utilisez le bouton disponible sur votre page profil.'},
+                  {title:'3. Navigation',body:'Le menu supérieur donne accès à : Accueil (présentation), Explorer (liste des artisans filtrable), Documentation (guides par artisanat), Profil (votre espace), Messages (messagerie), Dashboard (statistiques), Guide (cette page).'},
+                  {title:'4. Étudiants',body:'Vous pouvez réserver un rendez-vous depuis la page Explorer ou votre profil, évaluer les artisans (1 à 5 étoiles), partager vos créations, et utiliser la messagerie pour échanger avec les artisans.'},
+                  {title:'5. Artisans',body:'Gérez votre catalogue d\'articles (ajout, modification, suppression), consultez votre calendrier de rendez-vous, confirmez les demandes, visualisez vos évaluations et utilisez la messagerie.'},
+                  {title:'6. Messagerie',body:'Accédez à vos conversations depuis l\'onglet Messages. Les contacts apparaissent automatiquement après une réservation ou un premier message. Les artisans répondent automatiquement après quelques secondes (simulation).'},
+                  {title:'7. Documentation',body:'La page Documentation propose des fiches détaillées sur chaque artisanat marocain. Le contenu est riche et rédigé avec passion par des connaisseurs du patrimoine.'}
+                ].map(s=>`
+                  <div class="card fade-on-scroll" style="border-left:4px solid var(--gold);">
+                    <h3 style="font-family:Georgia,serif;color:var(--forest);">${s.title}</h3>
+                    <p style="color:#444;">${s.body}</p>
+                  </div>
+                `).join('')}
+              </div>`;
+                setupScrollAnimations();
+            }
+
+            // ═══════════════════════════════════════
+            //  PAGE: ADMIN (mot de passe: admin2026)
+            // ═══════════════════════════════════════
+            function renderAdmin(container) {
+                const pwd = prompt('🔒 Accès Admin — Mot de passe :', '');
+                if (pwd !== 'admin2026') { showToast('🔒 Accès refusé.');
+                    navigate('accueil'); return; }
+                const allUsers = [...state.artisans, ...state.users];
+                container.innerHTML = `
+              <div style="max-width:1000px;margin:0 auto;padding:30px 20px;">
+                <div style="background:#5c1a1a;color:var(--red);padding:12px 20px;border-radius:8px;margin-bottom:20px;">🔒 Interface Administrateur — Accès restreint</div>
+                <h1 style="font-family:Georgia,serif;color:var(--forest);">Gestion TAWURI</h1>
+                <div class="grid-2" style="margin:20px 0;">
+                  <div class="card" style="text-align:center;"><h3>👥 ${allUsers.length}</h3>Utilisateurs</div>
+                  <div class="card" style="text-align:center;"><h3>🗓 ${state.rdvs.length}</h3>Rendez-vous</div>
+                  <div class="card" style="text-align:center;"><h3>⭐ ${state.evaluations.length}</h3>Évaluations</div>
+                  <div class="card" style="text-align:center;"><h3>💬 ${Object.values(state.messages).flat().length}</h3>Messages</div>
+                </div>
+                <h3 style="font-family:Georgia,serif;color:var(--forest);">Utilisateurs</h3>
+                ${allUsers.map(u=>`
+                  <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+                    <span>${u.avatar||'👤'} <strong>${escapeHTML(u.nom)}</strong> — ${escapeHTML(u.email)} — ${u.role==='artisan'?'Artisan':'Étudiant'} — ${escapeHTML(u.ville||'—')}</span>
+                    <span style="color:var(--mint);">✅ Actif</span>
+                  </div>
+                `).join('')}
+              </div>`;
+            }
+
+            // ═══════════════════════════════════════
+            //  INIT
+            // ═══════════════════════════════════════
+            updateAuthArea();
+            navigate('accueil');
+            console.log('ⵜⴰⵡⵓⵔⵉ — TAWURI | Artisanat Marocain Authentique');
+            console.log('✅ Plateforme prête — Toutes les fonctionnalités sont opérationnelles.');
+        })();
+    </script>
+</body>
+</html>
